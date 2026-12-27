@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulasan Pelanggan - Amigoo Makassar</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --wa: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 20px;
+      padding: 24px 22px 24px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .address {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 20px;
+      line-height: 1.35;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .emoji-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .emoji-btn:hover, .emoji-btn:active {
+      transform: translateY(-2px);
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .emoji-btn .icon {
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .emoji-btn .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-icon {
+      font-size: 46px;
+      margin-bottom: 12px;
+    }
+
+    .panel-text {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .btn-main {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .btn-maps {
+      background-color: var(--primary);
+    }
+
+    .btn-wa {
+      background-color: var(--wa);
+    }
+
+    .btn-back {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+      text-decoration: underline;
+    }
+
+    .subtle-link {
+      display: inline-block;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="logo amigoo kotak 2.png" alt="Logo Amigoo Makassar" class="logo">
+    <div class="brand">Amigoo Makassar</div>
+    <div class="address">Jl. Galangan Kapal No. 22</div>
+
+    <!-- LAYAR UTAMA -->
+    <div id="home" class="panel active">
+      <h1>Bagaimana pengalaman belanja Anda hari ini?</h1>
+      <div class="emoji-grid">
+        <button class="emoji-btn" onclick="showPanel('senyum')">
+          <span class="icon">😊</span>
+          <span class="label">Senang</span>
+        </button>
+        <button class="emoji-btn" onclick="showPanel('biasa')">
+          <span class="icon">😐</span>
+          <span class="label">Biasa</span>
+        </button>
+        <button class="emoji-btn" onclick="showPanel('sedih')">
+          <span class="icon">🙁</span>
+          <span class="label">Kecewa</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL SENYUM -->
+    <div id="senyum" class="panel">
+      <div class="panel-icon">😊</div>
+      <p class="panel-text">Terima kasih banyak! Kami senang bisa melayani Anda hari ini. Dukungan Anda sangat berarti bagi tim kami.</p>
+      <a id="link-maps-senyum" href="#" target="_blank" class="btn-main btn-maps">Tulis Ulasan di Google Maps</a>
+      <button class="btn-back" onclick="showPanel('home')">Kembali</button>
+    </div>
+
+    <!-- PANEL BIASA -->
+    <div id="biasa" class="panel">
+      <div class="panel-icon">😐</div>
+      <p class="panel-text">Terima kasih atas kunjungan Anda. Masukan Anda membantu kami menjadi lebih baik lagi setiap harinya.</p>
+      <a id="link-maps-biasa" href="#" target="_blank" class="subtle-link">Atau bagikan ulasan Anda di Google Maps</a><br>
+      <button class="btn-back" onclick="showPanel('home')">Kembali</button>
+    </div>
+
+    <!-- PANEL SEDIH -->
+    <div id="sedih" class="panel">
+      <div class="panel-icon">🙁</div>
+      <p class="panel-text">Ada yang kurang berkenan hari ini? Kami siap mendengarkan dan membantu. Silakan hubungi kami langsung.</p>
+      <a id="link-wa-sedih" href="#" target="_blank" class="btn-main btn-wa">Bantu Selesaikan via WhatsApp</a>
+      <a id="link-maps-sedih" href="#" target="_blank" class="subtle-link">Atau tulis ulasan publik di Google Maps</a><br>
+      <button class="btn-back" onclick="showPanel('home')">Kembali</button>
+    </div>
+
+    <div class="footer">
+      Butuh info stok &amp; pesanan? Hubungi <a href="https://wa.me/6285117439990?text=Halo%20Admin%20Amigoo%20Makassar%2C%20saya%20mau%20tanya%20stok%20barang." target="_blank">Admin Amigoo</a><br>
+      Cek produk &amp; harga di <a href="https://makassar.amigoo.id/" target="_blank">makassar.amigoo.id</a>
+    </div>
+  </div>
+
+  <script>
+    // ====== PENGATURAN TAUTAN (GANTI SESUAI DATA TOKO) ======
+    const LINK_GOOGLE_MAPS = "https://search.google.com/local/writereview?placeid=ChIJm25ZpVn9vi0Rujat8Imrz5A";
+    const NOMOR_WA_OWNER   = "6282142198787"; // Ganti dengan nomor WA owner/eskalasi (format 62...)
+    const PESAN_WA_OTOMATIS = "Halo Amigoo Makassar, saya ingin menyampaikan kendala/masukan dari kunjungan saya hari ini:";
+    // ========================================================
+
+    const waUrl = `https://wa.me/${NOMOR_WA_OWNER}?text=${encodeURIComponent(PESAN_WA_OTOMATIS)}`;
+
+    document.getElementById("link-maps-senyum").href = LINK_GOOGLE_MAPS;
+    document.getElementById("link-maps-biasa").href = LINK_GOOGLE_MAPS;
+    document.getElementById("link-maps-sedih").href = LINK_GOOGLE_MAPS;
+    document.getElementById("link-wa-sedih").href = waUrl;
+
+    function showPanel(panelId) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(panelId).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
