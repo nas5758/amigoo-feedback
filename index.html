@@ -56,26 +56,26 @@
     }
 
     .logo {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       object-fit: contain;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: block;
     }
 
     .brand {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text-dark);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .address {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
 
     .main-section {
@@ -103,13 +103,14 @@
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1.35;
-      margin-bottom: 32px;
+      margin-bottom: 26px;
       font-weight: 700;
       color: #1f2d27;
     }
 
+    /* Gaya Area Kasir (3 Ikon Emosi) */
     .emoji-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -202,19 +203,72 @@
       text-decoration: underline;
     }
 
+    /* Gaya Area Tengah Rak (Katalog + 2 Admin) */
+    .btn-primary-rak {
+      display: block;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(33, 64, 52, 0.14);
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-wa-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      background-color: var(--btn-bg);
+      border: 1.5px solid var(--btn-border);
+      color: var(--text-dark);
+      box-shadow: 0 2px 6px rgba(33, 64, 52, 0.04);
+      line-height: 1.35;
+    }
+
+    .btn-wa-card span {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--wa);
+      margin-top: 3px;
+    }
+
+    /* Footer */
     .footer {
       width: 100%;
       max-width: 420px;
-      margin-top: 36px;
-      padding-top: 22px;
+      margin-top: 32px;
+      padding-top: 20px;
       border-top: 1px solid var(--divider);
-      font-size: 14px;
+      font-size: 13.5px;
       color: #2f3e38;
       line-height: 1.75;
     }
 
     .footer-block {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .footer-block:last-child {
@@ -228,6 +282,10 @@
       border-bottom: 1px solid rgba(33, 64, 52, 0.25);
       padding-bottom: 1px;
     }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -239,19 +297,19 @@
   </div>
 
   <div class="main-section">
-    <!-- LAYAR UTAMA -->
-    <div id="home" class="panel active">
+    <!-- ==================== MODE KASIR ==================== -->
+    <div id="home-kasir" class="panel">
       <h1>Bagaimana pengalaman belanja Anda hari ini?</h1>
       <div class="emoji-grid">
-        <button class="emoji-btn" onclick="showPanel('senyum')">
+        <button class="emoji-btn" onclick="pilihEmosi('Senang', 'senyum')">
           <span class="icon">😊</span>
           <span class="label">Senang</span>
         </button>
-        <button class="emoji-btn" onclick="showPanel('biasa')">
+        <button class="emoji-btn" onclick="pilihEmosi('Biasa', 'biasa')">
           <span class="icon">😐</span>
           <span class="label">Biasa</span>
         </button>
-        <button class="emoji-btn" onclick="showPanel('sedih')">
+        <button class="emoji-btn" onclick="pilihEmosi('Kecewa', 'sedih')">
           <span class="icon">🙁</span>
           <span class="label">Kecewa</span>
         </button>
@@ -262,56 +320,130 @@
     <div id="senyum" class="panel">
       <div class="panel-icon">😊</div>
       <p class="panel-text">Terima kasih banyak! Kami senang bisa melayani Anda hari ini. Dukungan Anda sangat berarti bagi tim kami.</p>
-      <a id="link-maps-senyum" href="#" target="_blank" class="btn-main btn-maps">Tulis Ulasan di Google Maps</a>
-      <button class="btn-back" onclick="showPanel('home')">Kembali</button>
+      <a id="link-maps-senyum" href="#" target="_blank" class="btn-main btn-maps" onclick="catatKlik('Klik Maps (Senang)')">Tulis Ulasan di Google Maps</a>
+      <button class="btn-back" onclick="showPanel('home-kasir')">Kembali</button>
     </div>
 
     <!-- PANEL BIASA -->
     <div id="biasa" class="panel">
       <div class="panel-icon">😐</div>
       <p class="panel-text">Terima kasih atas kunjungan Anda. Masukan Anda membantu kami menjadi lebih baik lagi setiap harinya.</p>
-      <a id="link-maps-biasa" href="#" target="_blank" class="subtle-link">Atau bagikan ulasan Anda di Google Maps</a><br>
-      <button class="btn-back" onclick="showPanel('home')">Kembali</button>
+      <a id="link-maps-biasa" href="#" target="_blank" class="subtle-link" onclick="catatKlik('Klik Maps (Biasa)')">Atau bagikan ulasan Anda di Google Maps</a><br>
+      <button class="btn-back" onclick="showPanel('home-kasir')">Kembali</button>
     </div>
 
     <!-- PANEL SEDIH -->
     <div id="sedih" class="panel">
       <div class="panel-icon">🙁</div>
       <p class="panel-text">Ada yang kurang berkenan hari ini? Kami siap mendengarkan dan membantu. Silakan hubungi kami langsung.</p>
-      <a id="link-wa-sedih" href="#" target="_blank" class="btn-main btn-wa">Bantu Selesaikan via WhatsApp</a>
-      <a id="link-maps-sedih" href="#" target="_blank" class="subtle-link">Atau tulis ulasan publik di Google Maps</a><br>
-      <button class="btn-back" onclick="showPanel('home')">Kembali</button>
+      <a id="link-wa-sedih" href="#" target="_blank" class="btn-main btn-wa" onclick="catatKlik('Klik WA CS (Kecewa)')">Bantu Selesaikan via WhatsApp</a>
+      <a id="link-maps-sedih" href="#" target="_blank" class="subtle-link" onclick="catatKlik('Klik Maps (Kecewa)')">Atau tulis ulasan publik di Google Maps</a><br>
+      <button class="btn-back" onclick="showPanel('home-kasir')">Kembali</button>
+    </div>
+
+    <!-- ==================== MODE TENGAH RAK ==================== -->
+    <div id="home-rak" class="panel">
+      <h1>Ada yang bisa kami bantu saat berbelanja?</h1>
+
+      <a href="https://makassar.amigoo.id/" target="_blank" class="btn-primary-rak" onclick="catatKlik('Klik Katalog Amigoo')">
+        Buka Katalog Amigoo
+      </a>
+
+      <div class="section-label">Ingin belanja banyak / butuh pendampingan?</div>
+      <div class="admin-grid">
+        <a id="link-admin-1" href="#" target="_blank" class="btn-wa-card" onclick="catatKlik('Klik Admin 1')">
+          Admin 1
+          <span>Chat WhatsApp</span>
+        </a>
+        <a id="link-admin-2" href="#" target="_blank" class="btn-wa-card" onclick="catatKlik('Klik Admin 2')">
+          Admin 2
+          <span>Chat WhatsApp</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <div class="footer">
+  <!-- Footer Kasir -->
+  <div id="footer-kasir" class="footer hidden">
     <div class="footer-block">
       Butuh info stok &amp; pesanan?<br>
-      <a href="https://wa.me/6285117439990?text=Halo%20Admin%20Amigoo%20Makassar%2C%20saya%20mau%20tanya%20stok%20barang." target="_blank">Hubungi Admin Amigoo</a>
+      <a id="link-footer-admin" href="#" target="_blank" onclick="catatKlik('Klik Footer Admin (Kasir)')">Hubungi Admin Amigoo</a>
     </div>
     <div class="footer-block">
       Cek produk &amp; harga di<br>
-      <a href="https://makassar.amigoo.id/" target="_blank">Katalog Amigoo</a>
+      <a href="https://makassar.amigoo.id/" target="_blank" onclick="catatKlik('Klik Footer Katalog (Kasir)')">Katalog Amigoo</a>
     </div>
   </div>
 
-  <script>
-    // ====== PENGATURAN TAUTAN (GANTI SESUAI DATA TOKO) ======
-    const LINK_GOOGLE_MAPS = "https://search.google.com/local/writereview?placeid=ChIJm25ZpVn9vi0Rujat8Imrz5A";
-    const NOMOR_WA_OWNER   = atob("NjI4MjE5NDI2ODE1OQ=="); // Ganti dengan nomor WA CS (format 62...)
-    const PESAN_WA_OTOMATIS = "Halo Amigoo Makassar, saya ingin menyampaikan kendala/masukan dari kunjungan saya hari ini:";
-    // ========================================================
+  <!-- Footer Rak -->
+  <div id="footer-rak" class="footer hidden">
+    Ada keluhan atau kendala pelayanan?<br>
+    <a id="link-footer-cs" href="#" target="_blank" onclick="catatKlik('Klik Footer CS (Rak)')">Hubungi Customer Service</a>
+  </div>
 
-    const waUrl = `https://wa.me/${NOMOR_WA_OWNER}?text=${encodeURIComponent(PESAN_WA_OTOMATIS)}`;
+  <script>
+    // ====== 1. PENGATURAN URL GOOGLE APPS SCRIPT (LAPORAN KLIK) ======
+    // Tempelkan URL Web App (/exec) dari Google Apps Script Anda di sini
+    const URL_SHEET = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI";
+
+    // ====== 2. PENGATURAN TAUTAN & NOMOR (FORMAT BASE64) ======
+    const LINK_GOOGLE_MAPS = "https://search.google.com/local/writereview?placeid=ChIJm25ZpVn9vi0Rujat8Imrz5A";
+    const ADMIN_1  = atob("NjI4NTM0MjM3NTE0MQ==");   // 6285342375141
+    const ADMIN_2  = atob("NjI4OTUzMzc0ODg2NzI="); // 62895337488672
+    const NOMOR_CS = atob("NjI4MjE5NDI2ODE1OQ==");   // Nomor CS
+
+    const PESAN_CS    = "Halo Amigoo Makassar, saya ingin menyampaikan kendala/masukan dari kunjungan saya hari ini:";
+    const PESAN_ADMIN = "Halo Admin Amigoo Makassar, saya sedang di toko dan butuh bantuan pendampingan untuk belanja:";
+    // ===========================================================
+
+    // Baca parameter URL (?area=kasir atau ?area=rak)
+    const urlParams = new URLSearchParams(window.location.search);
+    const AREA = (urlParams.get("area") || "kasir").toLowerCase();
+
+    // Pasang semua link WhatsApp & Google Maps
+    const waCS = `https://wa.me/${NOMOR_CS}?text=${encodeURIComponent(PESAN_CS)}`;
+    const waAdmin1 = `https://wa.me/${ADMIN_1}?text=${encodeURIComponent(PESAN_ADMIN)}`;
+    const waAdmin2 = `https://wa.me/${ADMIN_2}?text=${encodeURIComponent(PESAN_ADMIN)}`;
 
     document.getElementById("link-maps-senyum").href = LINK_GOOGLE_MAPS;
     document.getElementById("link-maps-biasa").href = LINK_GOOGLE_MAPS;
     document.getElementById("link-maps-sedih").href = LINK_GOOGLE_MAPS;
-    document.getElementById("link-wa-sedih").href = waUrl;
+    document.getElementById("link-wa-sedih").href = waCS;
+    document.getElementById("link-footer-cs").href = waCS;
+    document.getElementById("link-footer-admin").href = waAdmin1;
+    document.getElementById("link-admin-1").href = waAdmin1;
+    document.getElementById("link-admin-2").href = waAdmin2;
 
+    // Tampilkan mode sesuai parameter URL
+    if (AREA === "rak") {
+      document.getElementById("home-rak").classList.add("active");
+      document.getElementById("footer-rak").classList.remove("hidden");
+    } else {
+      document.getElementById("home-kasir").classList.add("active");
+      document.getElementById("footer-kasir").classList.remove("hidden");
+    }
+
+    // Fungsi pindah panel
     function showPanel(panelId) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.getElementById(panelId).classList.add("active");
+    }
+
+    // Fungsi kirim laporan klik ke Google Sheets
+    function catatKlik(pilihan) {
+      if (!URL_SHEET || URL_SHEET.includes("https://script.google.com/macros/s/AKfycbyt4gjvQWaxjNZN12JaRtJejdhtAFhvxnkdHIoY0kvIAYSlsBZzW265qfJ_LntAwAKu/exec")) return;
+      fetch(URL_SHEET, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ area: AREA, pilihan: pilihan })
+      }).catch(() => {});
+    }
+
+    // Gabungan catat klik + buka panel emosi (Area Kasir)
+    function pilihEmosi(label, panelId) {
+      catatKlik(label);
+      showPanel(panelId);
     }
   </script>
 
