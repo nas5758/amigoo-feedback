@@ -2,17 +2,24 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ulasan Pelanggan - Amigoo Makassar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#eaf4ed">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Amigoo Makassar</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --wa: #16a34a;
+      --bg-top: #f2f8f4;
+      --bg-bottom: #e6f0ea;
+      --text-dark: #214034;
+      --text-muted: #5a6d65;
+      --btn-bg: #f6faf7;
+      --btn-border: #c5d6cc;
+      --btn-active: #e2eee6;
+      --divider: #d3e0d8;
+      --primary: #2e6b54;
+      --wa: #1f8a52;
     }
 
     * {
@@ -20,99 +27,69 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-dark);
+      overflow-x: hidden;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
+      justify-content: space-between;
+      padding: 40px 24px 36px;
+      text-align: center;
     }
 
-    .card {
-      background: var(--card);
+    .top-section {
       width: 100%;
-      max-width: 400px;
-      border-radius: 20px;
-      padding: 24px 22px 24px;
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-      text-align: center;
-      border: 1px solid var(--border);
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .logo {
-      width: 84px;
-      height: 84px;
+      width: 96px;
+      height: 96px;
       object-fit: contain;
-      margin: 0 auto 10px;
+      margin-bottom: 16px;
       display: block;
     }
 
     .brand {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 4px;
+      color: var(--text-dark);
+      margin-bottom: 6px;
     }
 
     .address {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
     }
 
-    h1 {
-      font-size: 20px;
-      line-height: 1.35;
-      margin-bottom: 22px;
-      font-weight: 700;
-    }
-
-    .emoji-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .emoji-btn {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 8px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    .main-section {
+      width: 100%;
+      max-width: 420px;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .emoji-btn:hover, .emoji-btn:active {
-      transform: translateY(-2px);
-      background: #eff6ff;
-      border-color: var(--primary);
-    }
-
-    .emoji-btn .icon {
-      font-size: 38px;
-      line-height: 1;
-    }
-
-    .emoji-btn .label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
+      justify-content: center;
     }
 
     .panel {
       display: none;
+      width: 100%;
       animation: fadeIn 0.25s ease;
     }
 
@@ -121,34 +98,81 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    h1 {
+      font-size: 24px;
+      line-height: 1.35;
+      margin-bottom: 32px;
+      font-weight: 700;
+      color: #1f2d27;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .emoji-btn {
+      background: var(--btn-bg);
+      border: 1.5px solid var(--btn-border);
+      border-radius: 18px;
+      padding: 20px 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(33, 64, 52, 0.04);
+    }
+
+    .emoji-btn:hover, .emoji-btn:active {
+      transform: translateY(-2px);
+      background: var(--btn-active);
+      border-color: var(--primary);
+    }
+
+    .emoji-btn .icon {
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .emoji-btn .label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2d27;
+    }
+
     .panel-icon {
-      font-size: 46px;
-      margin-bottom: 12px;
+      font-size: 56px;
+      margin-bottom: 16px;
     }
 
     .panel-text {
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--text);
-      margin-bottom: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      padding: 0 8px;
     }
 
     .btn-main {
       display: block;
       width: 100%;
-      padding: 14px 16px;
-      border-radius: 12px;
+      padding: 15px 18px;
+      border-radius: 14px;
       font-size: 15px;
       font-weight: 600;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      margin-bottom: 12px;
-      color: #fff;
+      margin-bottom: 14px;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(33, 64, 52, 0.12);
     }
 
     .btn-maps {
@@ -159,48 +183,62 @@
       background-color: var(--wa);
     }
 
-    .btn-back {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 13px;
-      cursor: pointer;
-      margin-top: 6px;
-      text-decoration: underline;
-    }
-
     .subtle-link {
       display: inline-block;
       margin-top: 4px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
       text-decoration: underline;
     }
 
     .footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.65;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--divider);
+      font-size: 14px;
+      color: #2f3e38;
+      line-height: 1.75;
+    }
+
+    .footer-block {
+      margin-bottom: 14px;
+    }
+
+    .footer-block:last-child {
+      margin-bottom: 0;
     }
 
     .footer a {
-      color: var(--primary);
+      color: var(--text-dark);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(33, 64, 52, 0.25);
+      padding-bottom: 1px;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
+  <div class="top-section">
     <img src="logo-amigoo.png" alt="Logo Amigoo Makassar" class="logo">
-    <div class="brand">Amigoo Makassar</div>
+    <div class="brand">AMIGOO MAKASSAR</div>
     <div class="address">Jl. Galangan Kapal No. 22</div>
+  </div>
 
+  <div class="main-section">
     <!-- LAYAR UTAMA -->
     <div id="home" class="panel active">
       <h1>Bagaimana pengalaman belanja Anda hari ini?</h1>
@@ -244,17 +282,23 @@
       <a id="link-maps-sedih" href="#" target="_blank" class="subtle-link">Atau tulis ulasan publik di Google Maps</a><br>
       <button class="btn-back" onclick="showPanel('home')">Kembali</button>
     </div>
+  </div>
 
-    <div class="footer">
-      Butuh info stok &amp; pesanan? Hubungi <a href="https://wa.me/6285117439990?text=Halo%20Admin%20Amigoo%20Makassar%2C%20saya%20mau%20tanya%20stok%20barang." target="_blank">Admin Amigoo</a><br>
-      Cek produk &amp; harga di <a href="https://makassar.amigoo.id/" target="_blank">makassar.amigoo.id</a>
+  <div class="footer">
+    <div class="footer-block">
+      Butuh info stok &amp; pesanan?<br>
+      <a href="https://wa.me/6285117439990?text=Halo%20Admin%20Amigoo%20Makassar%2C%20saya%20mau%20tanya%20stok%20barang." target="_blank">Hubungi Admin Amigoo</a>
+    </div>
+    <div class="footer-block">
+      Cek produk &amp; harga di<br>
+      <a href="https://makassar.amigoo.id/" target="_blank">Katalog Amigoo</a>
     </div>
   </div>
 
   <script>
     // ====== PENGATURAN TAUTAN (GANTI SESUAI DATA TOKO) ======
     const LINK_GOOGLE_MAPS = "https://search.google.com/local/writereview?placeid=ChIJm25ZpVn9vi0Rujat8Imrz5A";
-    const NOMOR_WA_OWNER   = "6282194268159"; // Ganti dengan nomor WA owner/eskalasi (format 62...)
+    const NOMOR_WA_OWNER   = "6282194268159"; // Ganti dengan nomor WA CS (format 62...)
     const PESAN_WA_OTOMATIS = "Halo Amigoo Makassar, saya ingin menyampaikan kendala/masukan dari kunjungan saya hari ini:";
     // ========================================================
 
