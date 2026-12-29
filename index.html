@@ -283,6 +283,13 @@
       padding-bottom: 1px;
     }
 
+    .footer-reseller-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 2px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -366,8 +373,11 @@
   <!-- Footer Kasir -->
   <div id="footer-kasir" class="footer hidden">
     <div class="footer-block">
-      Butuh info stok &amp; pesanan?<br>
-      <a id="link-footer-admin" href="#" target="_blank" onclick="catatKlik('Klik Footer Admin (Kasir)')">Hubungi Admin Amigoo</a>
+      Info stok &amp; pesanan:<br>
+      <div class="footer-reseller-links">
+        <a id="link-reseller-1" href="#" target="_blank" onclick="catatKlik('Klik Admin Reseller 1 (Kasir)')">Admin Reseller 1</a>
+        <a id="link-grosir-1" href="#" target="_blank" onclick="catatKlik('Klik Admin Grosir 1 (Kasir)')">Admin Grosir 1</a>
+      </div>
     </div>
     <div class="footer-block">
       Cek produk &amp; harga di<br>
@@ -383,17 +393,20 @@
 
   <script>
     // ====== 1. PENGATURAN URL GOOGLE APPS SCRIPT (LAPORAN KLIK) ======
-    // Tempelkan URL Web App (/exec) dari Google Apps Script Anda di sini
     const URL_SHEET = "https://script.google.com/macros/s/AKfycbyt4gjvQWaxjNZN12JaRtJejdhtAFhvxnkdHIoY0kvIAYSlsBZzW265qfJ_LntAwAKu/exec";
 
     // ====== 2. PENGATURAN TAUTAN & NOMOR (FORMAT BASE64) ======
     const LINK_GOOGLE_MAPS = "https://search.google.com/local/writereview?placeid=ChIJm25ZpVn9vi0Rujat8Imrz5A";
-    const ADMIN_1  = atob("NjI4NTM0MjM3NTE0MQ==");   // 6285342375141
-    const ADMIN_2  = atob("NjI4OTUzMzc0ODg2NzI="); // 62895337488672
-    const NOMOR_CS = atob("NjI4MjE5NDI2ODE1OQ==");   // Nomor CS
+    const ADMIN_1    = atob("NjI4NTM0MjM3NTE0MQ==");   // (Rak)
+    const ADMIN_2    = atob("NjI4OTUzMzc0ODg2NzI="); // (Rak)
+    const RESELLER_1 = atob("NjI4NTExNzQzOTk5MA==");   // (Kasir - Admin Reseller 1)
+    const GROSIR_1   = atob("NjI4NTExNzQyOTk5MA==");   // (Kasir - Admin Grosir 1)
+    const NOMOR_CS   = atob("NjI4MjE5NDI2ODE1OQ==");   // Nomor CS
 
-    const PESAN_CS    = "Halo Amigoo Makassar, saya ingin menyampaikan kendala/masukan dari kunjungan saya hari ini:";
-    const PESAN_ADMIN = "Halo Admin Amigoo Makassar, saya sedang di toko dan butuh bantuan pendampingan untuk belanja:";
+    const PESAN_CS       = "Halo Amigoo Makassar, saya ingin menyampaikan kendala/masukan dari kunjungan saya hari ini:";
+    const PESAN_ADMIN    = "Halo Admin Amigoo Makassar, saya sedang di toko dan butuh bantuan pendampingan untuk belanja:";
+    const PESAN_RESELLER = "Halo Admin Reseller Amigoo Makassar, saya ingin info stok dan pemesanan:";
+    const PESAN_GROSIR   = "Halo Admin Grosir Amigoo Makassar, saya ingin info stok dan pemesanan grosir:";
     // ===========================================================
 
     // Baca parameter URL (?area=kasir atau ?area=rak)
@@ -401,18 +414,21 @@
     const AREA = (urlParams.get("area") || "kasir").toLowerCase();
 
     // Pasang semua link WhatsApp & Google Maps
-    const waCS = `https://wa.me/${NOMOR_CS}?text=${encodeURIComponent(PESAN_CS)}`;
-    const waAdmin1 = `https://wa.me/${ADMIN_1}?text=${encodeURIComponent(PESAN_ADMIN)}`;
-    const waAdmin2 = `https://wa.me/${ADMIN_2}?text=${encodeURIComponent(PESAN_ADMIN)}`;
+    const waCS        = `https://wa.me/${NOMOR_CS}?text=${encodeURIComponent(PESAN_CS)}`;
+    const waAdmin1    = `https://wa.me/${ADMIN_1}?text=${encodeURIComponent(PESAN_ADMIN)}`;
+    const waAdmin2    = `https://wa.me/${ADMIN_2}?text=${encodeURIComponent(PESAN_ADMIN)}`;
+    const waReseller1 = `https://wa.me/${RESELLER_1}?text=${encodeURIComponent(PESAN_RESELLER)}`;
+    const waGrosir1   = `https://wa.me/${GROSIR_1}?text=${encodeURIComponent(PESAN_GROSIR)}`;
 
     document.getElementById("link-maps-senyum").href = LINK_GOOGLE_MAPS;
-    document.getElementById("link-maps-biasa").href = LINK_GOOGLE_MAPS;
-    document.getElementById("link-maps-sedih").href = LINK_GOOGLE_MAPS;
-    document.getElementById("link-wa-sedih").href = waCS;
-    document.getElementById("link-footer-cs").href = waCS;
-    document.getElementById("link-footer-admin").href = waAdmin1;
-    document.getElementById("link-admin-1").href = waAdmin1;
-    document.getElementById("link-admin-2").href = waAdmin2;
+    document.getElementById("link-maps-biasa").href  = LINK_GOOGLE_MAPS;
+    document.getElementById("link-maps-sedih").href  = LINK_GOOGLE_MAPS;
+    document.getElementById("link-wa-sedih").href    = waCS;
+    document.getElementById("link-footer-cs").href   = waCS;
+    document.getElementById("link-reseller-1").href  = waReseller1;
+    document.getElementById("link-grosir-1").href    = waGrosir1;
+    document.getElementById("link-admin-1").href     = waAdmin1;
+    document.getElementById("link-admin-2").href     = waAdmin2;
 
     // Tampilkan mode sesuai parameter URL
     if (AREA === "rak") {
@@ -429,7 +445,7 @@
       document.getElementById(panelId).classList.add("active");
     }
 
-   // Fungsi kirim laporan klik ke Google Sheets
+    // Fungsi kirim laporan klik ke Google Sheets
     function catatKlik(pilihan) {
       if (!URL_SHEET || URL_SHEET.includes("TEMPEL_URL")) return;
       fetch(URL_SHEET, {
